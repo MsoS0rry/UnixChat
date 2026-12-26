@@ -61,7 +61,6 @@ ssize_t read_socket(int fd, char* buffer, std::size_t size)
 
 bool send_all(int fd, const char* data, std::size_t size)
 {
-    // TCP can accept only part of a write. Keep the offset in bytes.
     while (size > 0) {
         const ssize_t count = send(fd, data, size, MSG_NOSIGNAL);
         if (count == -1) {
