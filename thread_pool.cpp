@@ -144,7 +144,6 @@ void ThreadPool::work()
             completed_.splice(completed_.end(), job);
         }
 
-        // The pipe only wakes epoll. The job itself stays in completed_.
         const char notice = 1;
         ssize_t count;
         do {

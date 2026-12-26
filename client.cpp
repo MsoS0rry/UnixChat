@@ -37,7 +37,6 @@ static void* receive_messages(void* arg)
 
 static bool send_messages(int fd)
 {
-    // Wake up on a disconnect even if the user is not typing.
     pollfd events[] = {{STDIN_FILENO, POLLIN, 0}, {fd, POLLRDHUP, 0}};
     std::string pending;
     char buffer[1024];

@@ -113,7 +113,7 @@ public:
                     }
                     continue;
                 }
-                // A queued event can outlive a closed socket and its fd number.
+
                 auto client = clients_.find(id);
                 if (client != clients_.end() && !handle_client(id, client->second, events[i].events)) {
                     close_client(client);
@@ -234,7 +234,7 @@ private:
         }
 
         client.last_seen = Clock::now();
-        // Keep at most one input job per client so its messages stay in order.
+
         client.input.append(buffer, static_cast<std::size_t>(count));
         client.processing = true;
         if (!pool_.try_submit(id, client.name, client.input)) {
